@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transportation Problem Solver</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="transportation.js" defer></script>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="page-header">
+        <div class="page-width">
+            <p class="eyebrow">Operations research · Linear programming</p>
+            <h1>Transportation Problem Solver</h1>
+            <p class="intro">Build a feasible plan with the North-West Corner Method, then follow each MODI optimization step.</p>
+        </div>
+    </header>
+
+    <main class="page-width">
+        <section class="panel" aria-labelledby="input-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 · Define the model</p>
+                    <h2 id="input-title">Problem input</h2>
+                </div>
+                <div class="button-row">
+                    <button class="button button-secondary" id="add-supplier" type="button">Add supplier</button>
+                    <button class="button button-secondary" id="add-destination" type="button">Add destination</button>
+                </div>
+            </div>
+
+            <p class="section-help">Enter non-negative transportation costs, supply, and demand. The starting example has 3 suppliers and 4 destinations.</p>
+            <form id="problem-form" novalidate>
+                <div class="table-scroll">
+                    <table class="input-table" id="input-table">
+                        <caption class="visually-hidden">Transportation costs, supply, and demand</caption>
+                        <thead id="input-head"></thead>
+                        <tbody id="input-body"></tbody>
+                        <tfoot id="input-foot"></tfoot>
+                    </table>
+                </div>
+                <div class="form-footer">
+                    <p class="table-note">Cost per unit · Supply and demand in units</p>
+                    <div class="button-row">
+                        <button class="button button-secondary" id="reset-problem" type="button">Reset problem</button>
+                        <button class="button button-primary" type="submit">Solve transportation problem</button>
+                    </div>
+                </div>
+                <p class="error-message" id="input-error" role="alert" hidden></p>
+            </form>
+        </section>
+
+        <section class="results" id="results" aria-live="polite" hidden>
+            <section class="panel summary-panel" aria-labelledby="summary-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">02 · Balance check</p>
+                        <h2 id="summary-title">Supply and demand summary</h2>
+                    </div>
+                    <span class="status-badge" id="balance-status"></span>
+                </div>
+                <div class="summary-grid" id="balance-summary"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="initial-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">03 · Feasible starting point</p>
+                        <h2 id="initial-title">Iteration 0 — North-West Corner initial solution</h2>
+                    </div>
+                </div>
+                <div id="initial-solution"></div>
+            </section>
+
+            <section class="panel" aria-labelledby="history-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">04 · Optimization trace</p>
+                        <h2 id="history-title">MODI iteration history</h2>
+                    </div>
+                </div>
+                <div class="iteration-list" id="iteration-history"></div>
+            </section>
+
+            <section class="panel final-panel" aria-labelledby="final-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">05 · Result</p>
+                        <h2 id="final-title">Final solution</h2>
+                    </div>
+                    <span class="status-badge" id="final-status"></span>
+                </div>
+                <div id="final-solution"></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="page-width page-footer">All calculations run locally in your browser. No data is sent to a server.</footer>
+</body>
+</html>
